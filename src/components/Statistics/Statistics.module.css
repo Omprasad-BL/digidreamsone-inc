@@ -1,0 +1,114 @@
+.section {
+  position: relative;
+  background-color: var(--color-background);
+  overflow: hidden;
+}
+
+.circuitWatermark {
+  position: absolute;
+  right: -2rem;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 18rem;
+  height: 18rem;
+  color: color-mix(in srgb, var(--color-secondary) 7%, transparent);
+  pointer-events: none;
+}
+
+.inner {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(2.5rem, 4.5vw, 3.75rem);
+}
+
+.statsGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: stretch;
+}
+
+.statColumn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 0.875rem;
+  padding: 1.5rem clamp(1rem, 2.5vw, 2.25rem);
+  min-width: 0;
+}
+
+.statColumn:nth-child(2) {
+  border-inline: 1px solid var(--color-divider-brand);
+}
+
+.badgeOuter {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 7.25rem;
+  height: 7.25rem;
+  border-radius: var(--radius-full);
+  background-color: var(--color-primary);
+  margin-bottom: 0.5rem;
+  box-shadow: var(--shadow-badge-primary);
+}
+
+.badgeInner {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: calc(100% - 14px);
+  height: calc(100% - 14px);
+  border-radius: var(--radius-full);
+  border: 2px solid rgba(255, 255, 255, 0.92);
+  color: var(--color-text-inverse);
+}
+
+.numberRow {
+  display: inline-flex;
+  align-items: baseline;
+  justify-content: center;
+  font-family: var(--font-body);
+  font-size: var(--text-stat-number);
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+  color: var(--color-text-primary);
+}
+
+.number,
+.suffix {
+  display: inline-block;
+}
+
+.label {
+  font-family: var(--font-body);
+  font-size: var(--text-stat-label);
+  font-weight: 500;
+  line-height: 1.35;
+  color: var(--color-primary);
+  max-width: 22ch;
+}
+
+/* Collapse 3 columns to clean document stack at <=900px (200% zoom & mobile) */
+@media (max-width: 900px) {
+  .statsGrid {
+    grid-template-columns: 1fr;
+    max-width: 520px;
+    width: 100%;
+    margin-inline: auto;
+  }
+
+  .statColumn {
+    padding-block: 2rem;
+  }
+
+  .statColumn:nth-child(2) {
+    border-inline: 0;
+    border-block: 1px solid var(--color-divider-brand);
+  }
+}

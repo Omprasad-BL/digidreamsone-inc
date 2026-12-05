@@ -1,0 +1,109 @@
+.section {
+  background-color: var(--color-background);
+}
+
+.inner {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(2.5rem, 4.5vw, 3.5rem);
+}
+
+.stepsWrapper {
+  position: relative;
+}
+
+.connectorLine {
+  position: absolute;
+  left: 6%;
+  right: 6%;
+  top: 4rem;
+  height: 5.5rem;
+  width: 88%;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.stepsGrid {
+  position: relative;
+  z-index: 1;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 2.25rem 2rem;
+}
+
+.stepItem {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 1rem;
+  min-width: 0;
+}
+
+.circleFrame {
+  position: relative;
+  width: 12.25rem;
+  height: 12.25rem;
+  padding: 0.45rem;
+  border-radius: var(--radius-full);
+  border: 3px dashed var(--color-primary);
+  background-color: var(--color-background);
+  margin-bottom: 0.375rem;
+}
+
+.circleImage {
+  width: 100%;
+  height: 100%;
+  border-radius: var(--radius-full);
+  object-fit: cover;
+  display: block;
+}
+
+.stepPill {
+  position: absolute;
+  bottom: 0.25rem;
+  right: 0.25rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.35rem;
+  height: 2.35rem;
+  border-radius: var(--radius-full);
+  background-color: var(--color-secondary);
+  color: var(--color-text-inverse);
+  border: 3px solid var(--color-background);
+  font-family: var(--font-body);
+  font-size: 0.8125rem;
+  font-weight: 700;
+}
+
+.stepTitle {
+  font-family: var(--font-heading);
+  font-size: var(--text-h3-compact);
+  font-weight: 600;
+  color: var(--color-primary);
+}
+
+.stepDescription {
+  font-size: var(--text-body);
+  line-height: 1.6;
+  color: var(--color-text-secondary);
+  max-width: 32ch;
+}
+
+/* Collapse 3-column flow to document stack at <=900px (tablet, mobile & 200% zoom) */
+@media (max-width: 900px) {
+  .connectorLine {
+    display: none;
+  }
+
+  .stepsGrid {
+    grid-template-columns: 1fr;
+    max-width: 520px;
+    margin-inline: auto;
+    gap: 2.5rem;
+  }
+}

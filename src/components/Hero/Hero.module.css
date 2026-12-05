@@ -1,0 +1,141 @@
+.hero {
+  position: relative;
+  background:
+    linear-gradient(
+      90deg,
+      transparent 0%,
+      transparent 60%,
+      var(--band-hero-right-bg) 60%,
+      var(--band-hero-right-bg) 100%
+    ),
+    var(--band-hero-left-bg);
+  color: var(--band-hero-left-fg);
+  overflow: hidden;
+}
+
+.navyGear {
+  position: absolute;
+  left: -4rem;
+  bottom: 2rem;
+  width: 17rem;
+  height: 17rem;
+  color: rgba(255, 255, 255, 0.06);
+  pointer-events: none;
+}
+
+.heroContainer {
+  padding-inline: 0;
+}
+
+.heroGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.85fr) minmax(300px, 1fr);
+  align-items: stretch;
+}
+
+.leftStage {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background: var(--band-hero-left-bg);
+  padding-top: clamp(1.5rem, 2.4vw, 2rem);
+  padding-inline: var(--container-gutter);
+  min-width: 0;
+}
+
+.topContent {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  padding-bottom: clamp(1.125rem, 2vw, 1.5rem);
+}
+
+.headline {
+  font-family: var(--font-heading);
+  font-size: clamp(1.625rem, 1.15rem + 1.45vw, 2.35rem);
+  font-weight: 600;
+  line-height: 1.18;
+  color: var(--band-hero-left-fg);
+  max-width: 30ch;
+}
+
+.metricsRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem 2.5rem;
+  align-items: baseline;
+}
+
+.metricItem {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  min-width: 0;
+}
+
+.metricValue {
+  font-family: var(--font-body);
+  font-size: clamp(1.75rem, 1.2rem + 1.6vw, 2.625rem);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+  color: var(--band-hero-left-fg);
+}
+
+.metricLabel {
+  font-family: var(--font-body);
+  font-size: 0.875rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.9);
+  max-width: 26ch;
+}
+
+/* Signature asymmetrical white-rimmed arch created purely with CSS */
+.archFrame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 7.2;
+  border-radius: 36% 64% 0 0 / 24% 58% 0 0;
+  border: 2.5px solid rgba(255, 255, 255, 0.92);
+  border-bottom: 0;
+  overflow: hidden;
+  background-color: var(--band-hero-arch-bg);
+  box-shadow: 0 -10px 30px rgba(7, 50, 89, 0.22);
+}
+
+.archFrame::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, rgba(7, 50, 89, 0.14) 0%, transparent 22%);
+  pointer-events: none;
+}
+
+.heroImage {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 26%;
+  display: block;
+}
+
+/* Tablet, Mobile & 200%-Zoom Reflow (<= 960px) */
+@media (max-width: 960px) {
+  .hero {
+    background: var(--band-hero-left-bg);
+  }
+
+  .heroGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .archFrame {
+    aspect-ratio: 16 / 9;
+    border-radius: 1.5rem 1.5rem 0 0;
+  }
+}

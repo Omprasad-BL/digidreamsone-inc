@@ -1,0 +1,324 @@
+.footer {
+  position: relative;
+  background-color: var(--color-surface-footer);
+  color: var(--color-text-inverse);
+  padding-top: clamp(3rem, 5.5vw, 4.75rem);
+  padding-bottom: 1.75rem;
+  overflow: hidden;
+}
+
+.circuitBackdrop {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 18rem;
+  height: auto;
+  color: rgba(255, 255, 255, 0.08);
+  pointer-events: none;
+}
+
+.inner {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 2.5rem;
+}
+
+.topRow {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+  gap: 1.75rem 2.5rem;
+  align-items: center;
+}
+
+.ctaHeading {
+  font-family: var(--font-heading);
+  font-size: clamp(1.5rem, 1.15rem + 1.35vw, 2.25rem);
+  font-weight: 600;
+  line-height: 1.25;
+  color: var(--color-text-inverse);
+}
+
+.ctaControlsWrap {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  min-width: 0;
+}
+
+.pillContainer {
+  display: flex;
+  align-items: stretch;
+  gap: 0.5rem;
+  padding: 0.4rem;
+  background-color: var(--color-background);
+  border-radius: var(--radius-md);
+  min-width: 0;
+}
+
+.emailForm {
+  display: flex;
+  align-items: center;
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.honeypot {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.emailInput {
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  padding: 0.5rem 0.75rem;
+  border: 0;
+  background: transparent;
+  font-family: var(--font-body);
+  font-size: 1rem;
+  font-weight: 400;
+  color: var(--color-text-primary);
+}
+
+.emailInput::placeholder {
+  color: #6b7280;
+}
+
+.emailInput:focus-visible {
+  outline: 2px solid var(--color-secondary);
+  outline-offset: -2px;
+  border-radius: 4px;
+}
+
+.submitIconBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 40px;
+  min-height: 40px;
+  border: 0;
+  border-radius: 6px;
+  background-color: var(--color-surface);
+  color: var(--color-secondary);
+  cursor: pointer;
+  flex-shrink: 0;
+  transition:
+    background-color var(--duration-fast) var(--ease-standard),
+    color var(--duration-fast) var(--ease-standard);
+}
+
+.submitIconBtn:hover {
+  background-color: var(--color-secondary);
+  color: var(--color-text-inverse);
+}
+
+.phonePillBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  padding: 0.625rem 1.25rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--color-primary);
+  background-color: var(--color-primary);
+  color: var(--color-text-inverse);
+  font-family: var(--font-body);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition:
+    background-color var(--duration-fast) var(--ease-standard),
+    color var(--duration-fast) var(--ease-standard);
+}
+
+.phonePillBtn:hover {
+  background-color: var(--color-background);
+  color: var(--color-primary);
+}
+
+.feedbackLine {
+  min-height: 1.25rem;
+  font-size: 0.875rem;
+  line-height: 1.4;
+}
+
+.feedbackSuccess {
+  color: #a7f3d0;
+}
+
+.feedbackError {
+  color: #fca5a5;
+}
+
+/* Middle 3-column directory */
+.columnsGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.85fr) minmax(0, 1fr);
+  gap: 2rem 2.75rem;
+  padding-top: 2.25rem;
+  padding-bottom: 1.5rem;
+  border-top: 1px solid var(--color-divider-footer);
+  border-bottom: 1px solid var(--color-divider-footer);
+}
+
+.column {
+  display: flex;
+  flex-direction: column;
+  gap: 1.125rem;
+  min-width: 0;
+}
+
+.columnHeading {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.5rem;
+  font-family: var(--font-heading);
+  font-size: 1.5rem;
+  font-weight: 500;
+  color: var(--color-text-inverse);
+}
+
+.animatedUnderline {
+  position: relative;
+  display: block;
+  width: 4.5rem;
+  height: 2px;
+  background-color: rgba(255, 255, 255, 0.25);
+}
+
+.animatedUnderline::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 0.65rem;
+  height: 0.65rem;
+  border-radius: var(--radius-full);
+  background-color: var(--color-accent);
+  transform: translateY(-50%);
+  animation: footerLineSlide 7s linear infinite;
+}
+
+@keyframes footerLineSlide {
+  0% {
+    left: 0;
+  }
+  50% {
+    left: calc(100% - 0.65rem);
+  }
+  100% {
+    left: 0;
+  }
+}
+
+.aboutText {
+  font-size: 0.9375rem;
+  line-height: 1.7;
+  color: var(--color-text-muted-inverse);
+  max-width: 42ch;
+}
+
+.linksList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.625rem;
+}
+
+.addressList {
+  font-style: normal;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.addressRow,
+.footerLink {
+  display: inline-flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+  font-size: 0.9375rem;
+  line-height: 1.5;
+  color: var(--color-text-muted-inverse);
+  transition: color var(--duration-fast) var(--ease-standard);
+}
+
+.footerLink:hover {
+  color: var(--color-accent);
+}
+
+.footerLink:focus-visible,
+.backToTop:focus-visible,
+.phonePillBtn:focus-visible {
+  outline-color: #ffffff;
+}
+
+.linkIcon,
+.contactIcon {
+  margin-top: 0.2rem;
+  flex-shrink: 0;
+}
+
+.wrapEmail {
+  overflow-wrap: anywhere;
+}
+
+.bottomBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.5rem;
+  font-size: 0.9375rem;
+  color: rgba(255, 255, 255, 0.78);
+}
+
+.backToTop {
+  color: var(--color-text-inverse);
+  font-weight: 500;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.backToTop:hover {
+  color: var(--color-accent);
+}
+
+/* Tablet, mobile & 200%-zoom reflow */
+@media (max-width: 960px) {
+  .topRow {
+    grid-template-columns: 1fr;
+  }
+
+  .columnsGrid {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+}
+
+@media (max-width: 560px) {
+  .pillContainer {
+    flex-direction: column;
+  }
+
+  .phonePillBtn {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animatedUnderline::after {
+    animation: none;
+  }
+}

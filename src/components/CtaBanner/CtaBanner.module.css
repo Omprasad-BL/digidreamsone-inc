@@ -1,0 +1,28 @@
+.section {
+  position: relative;
+  background: var(--band-cta-bg);
+  color: var(--color-text-inverse);
+  overflow: hidden;
+}
+
+.wavePattern {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.inner {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2rem;
+}
+
+.actionWrap {
+  display: flex;
+  justify-content: center;
+}

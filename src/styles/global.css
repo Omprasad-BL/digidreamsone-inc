@@ -1,0 +1,231 @@
+@import "tailwindcss";
+
+:root {
+  /* Core Brand & Accent Colors (Rialtes-inspired Ocean Blue & Navy) */
+  --color-primary: #006fbe;
+  --color-primary-dark: #0056a3;
+  --color-primary-shadow: #0c8aed;
+  --color-secondary: #073259;
+  --color-secondary-mid: #134874;
+  --color-secondary-hero: #0a3c6b;
+  --color-accent: #0c8aed;
+
+  /* Neutral & Airy Light Surfaces */
+  --color-background: #ffffff;
+  --color-surface: #f4f8fc;
+  --color-surface-ice: #deebf8;
+  --color-surface-subtle: #f8fafc;
+  --color-surface-dark: #f4f8fc;
+  --color-surface-footer: #073259;
+  --color-surface-glass: rgba(255, 255, 255, 0.1);
+
+  /* Semantic Band & Component Tokens (Single-source theming via global.css) */
+  --band-utility-bg: #073259;
+  --band-utility-fg: #ffffff;
+
+  --band-hero-left-bg: linear-gradient(180deg, #073259 0%, #0c4880 58%, #006fbe 100%);
+  --band-hero-left-fg: #ffffff;
+  --band-hero-arch-bg: #062745;
+  --band-hero-right-bg: #deebf8;
+  --band-hero-right-fg: #073259;
+  --band-hero-right-divider: rgba(7, 50, 89, 0.22);
+  --band-hero-wordmark: #073259;
+  --band-hero-wordmark-accent: #006fbe;
+
+  --band-services-bg: linear-gradient(
+    145deg,
+    rgba(7, 50, 89, 0.92) 0%,
+    rgba(19, 72, 116, 0.86) 50%,
+    rgba(0, 111, 190, 0.78) 100%
+  );
+  --band-services-card-bg: rgba(255, 255, 255, 0.1);
+  --band-services-card-hover-bg: rgba(255, 255, 255, 0.16);
+  --band-services-card-border: rgba(255, 255, 255, 0.22);
+  --band-services-card-hover-border: rgba(255, 255, 255, 0.46);
+
+  --band-why-bg: #f4f8fc;
+  --band-why-card-bg: #ffffff;
+  --band-why-card-border: #d7e3f0;
+  --band-why-card-hover-bg: #ffffff;
+  --band-why-card-hover-border: #006fbe;
+  --band-why-icon-bg: #deebf8;
+  --band-why-icon-fg: #006fbe;
+  --band-why-ring: rgba(7, 50, 89, 0.06);
+
+  --band-cta-bg:
+    radial-gradient(circle at 18% 20%, rgba(12, 138, 237, 0.34), transparent 52%),
+    radial-gradient(circle at 84% 78%, rgba(0, 111, 190, 0.35), transparent 48%),
+    linear-gradient(135deg, #073259 0%, #134874 52%, #006fbe 100%);
+
+  --nav-link-color: #171717;
+  --nav-link-hover: #0092e1;
+  --mega-sidebar-bg: #deebf8;
+  --mega-link-color: #2f78c4;
+
+  /* Borders & Dividers */
+  --color-border-light: #e2e8f0;
+  --color-border-card: #dbe6f2;
+  --color-border-dark-card: #d7e3f0;
+  --color-border-glass: rgba(255, 255, 255, 0.22);
+  --color-divider-brand: rgba(0, 111, 190, 0.2);
+  --color-divider-footer: rgba(255, 255, 255, 0.2);
+
+  /* Typography Colors */
+  --color-text-primary: #171717;
+  --color-text-heading: #073259;
+  --color-text-secondary: #434343;
+  --color-text-inverse: #ffffff;
+  --color-text-muted-inverse: rgba(255, 255, 255, 0.88);
+
+  /* Font Families */
+  --font-heading: 'Radley', Georgia, 'Times New Roman', serif;
+  --font-body: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+
+  /* Fluid Type Scale (anchored in rem for clean 200% zoom reflow) */
+  --text-hero-title: clamp(1.75rem, 1.15rem + 1.8vw, 2.75rem);
+  --text-hero-stat: clamp(1.875rem, 1.2rem + 2vw, 3rem);
+  --text-h2: clamp(1.625rem, 1.15rem + 1.5vw, 2.5rem);
+  --text-h3: clamp(1.25rem, 1.05rem + 0.7vw, 1.6875rem);
+  --text-h3-compact: clamp(1.25rem, 1.1rem + 0.45vw, 1.5rem);
+  --text-stat-number: clamp(2.5rem, 1.75rem + 2.2vw, 4.125rem);
+  --text-stat-label: 1.1875rem;
+  --text-eyebrow: 0.9375rem;
+  --text-body: 1rem;
+  --text-sm: 0.875rem;
+
+  /* Layout & Document Spine */
+  --container-width: 1140px;
+  --container-wide: 1240px;
+  --container-gutter: clamp(1rem, 3vw, 2rem);
+  --section-spacing: clamp(3rem, 5.5vw, 5rem);
+  --section-spacing-lg: clamp(3.5rem, 6.5vw, 6.25rem);
+
+  /* Border Radii */
+  --radius-sm: 0.5rem;
+  --radius-md: 0.625rem;
+  --radius-lg: 1.875rem;
+  --radius-full: 9999px;
+
+  /* Shadows */
+  --shadow-btn-primary: 10px 6px 0 0 var(--color-primary-shadow);
+  --shadow-btn-white: 10px 6px 0 0 #ffffff;
+  --shadow-card-subtle: 0 10px 30px rgba(7, 50, 89, 0.08);
+  --shadow-badge-primary: 0 12px 24px rgba(0, 111, 190, 0.2);
+
+  /* Motion */
+  --ease-standard: cubic-bezier(0.22, 1, 0.36, 1);
+  --duration-fast: 200ms;
+  --duration-base: 300ms;
+}
+
+@theme inline {
+  --color-brand-primary: var(--color-primary);
+  --color-brand-primary-dark: var(--color-primary-dark);
+  --color-brand-secondary: var(--color-secondary);
+  --color-brand-accent: var(--color-accent);
+  --font-heading: var(--font-heading);
+  --font-body: var(--font-body);
+}
+
+@layer base {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+  }
+
+  body {
+    margin: 0;
+    font-family: var(--font-body);
+    font-size: var(--text-body);
+    line-height: 1.65;
+    color: var(--color-text-primary);
+    background-color: var(--color-background);
+    overflow-x: clip;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-heading);
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+    margin: 0;
+    overflow-wrap: break-word;
+  }
+
+  p {
+    margin: 0;
+    overflow-wrap: break-word;
+  }
+
+  img,
+  svg {
+    display: block;
+    max-width: 100%;
+  }
+
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  /* Guarantee 200%-zoom reflow without flex/grid child blowout */
+  section,
+  header,
+  footer,
+  main {
+    overflow-x: clip;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-secondary);
+    outline-offset: 3px;
+  }
+}
+
+.doc-container {
+  width: 100%;
+  max-width: var(--container-width);
+  margin-inline: auto;
+  padding-inline: var(--container-gutter);
+}
+
+.doc-container--wide {
+  max-width: var(--container-wide);
+}
+
+.doc-section {
+  padding-block: var(--section-spacing);
+}
+
+.doc-section--lg {
+  padding-block: var(--section-spacing-lg);
+}
+
+.prose-measure {
+  max-width: 62ch;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

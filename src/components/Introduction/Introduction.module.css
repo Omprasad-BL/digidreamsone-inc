@@ -1,0 +1,136 @@
+.section {
+  position: relative;
+  background-color: var(--color-background);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(2.5rem, 5vw, 4.5rem);
+  align-items: center;
+}
+
+.mediaStage {
+  position: relative;
+  padding-right: clamp(1rem, 2.5vw, 2rem);
+  min-width: 0;
+}
+
+/* Pure CSS crimson dot grid accent */
+.dotPattern {
+  position: absolute;
+  right: 0;
+  bottom: 4.5rem;
+  width: 7.5rem;
+  height: 9rem;
+  background-image: radial-gradient(var(--color-primary) 2px, transparent 2px);
+  background-size: 14px 14px;
+  opacity: 0.45;
+  pointer-events: none;
+}
+
+/* Solid crimson block anchoring the right edge of the curved frame */
+.redAccentBlock {
+  position: absolute;
+  top: 2.25rem;
+  right: 0.5rem;
+  width: 42%;
+  height: 58%;
+  background-color: var(--color-primary);
+  border-radius: 0 var(--radius-md) var(--radius-md) 0;
+  pointer-events: none;
+}
+
+.primaryFrame {
+  position: relative;
+  z-index: 1;
+  width: 88%;
+  aspect-ratio: 4 / 4.6;
+  border: 4px solid var(--color-primary);
+  border-radius: var(--radius-lg) 0 0 var(--radius-lg);
+  overflow: hidden;
+  background-color: var(--color-secondary);
+}
+
+.primaryImage {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.secondaryFrame {
+  position: relative;
+  z-index: 2;
+  width: 62%;
+  margin-left: auto;
+  margin-top: -28%;
+  aspect-ratio: 16 / 10;
+  border: 8px solid var(--color-background);
+  overflow: hidden;
+  background-color: var(--color-surface);
+  box-shadow: var(--shadow-card-subtle);
+}
+
+.secondaryImage {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.contentColumn {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  min-width: 0;
+}
+
+.copyStack {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  color: var(--color-text-primary);
+  font-size: var(--text-body);
+  line-height: 1.7;
+}
+
+.ctaWrap {
+  padding-top: 0.375rem;
+}
+
+/* Reflow for tablet, mobile & 200% desktop zoom */
+@media (max-width: 960px) {
+  .grid {
+    grid-template-columns: 1fr;
+    max-width: 680px;
+    margin-inline: auto;
+    gap: 2.25rem;
+  }
+
+  .mediaStage {
+    padding-right: 0;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+
+  .dotPattern,
+  .redAccentBlock {
+    display: none;
+  }
+
+  .primaryFrame {
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    border-width: 3px;
+    border-radius: var(--radius-md);
+  }
+
+  .secondaryFrame {
+    width: 100%;
+    margin-top: 0;
+    border-width: 0;
+    border-radius: var(--radius-md);
+  }
+}

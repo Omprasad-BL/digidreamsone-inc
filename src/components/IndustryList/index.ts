@@ -1,0 +1,1 @@
+export { IndustryList } from './IndustryList'
