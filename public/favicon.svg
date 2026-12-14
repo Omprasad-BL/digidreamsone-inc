@@ -1,16 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
-  <rect width="64" height="64" rx="12" fill="#FFFFFF" />
-  <path
-    d="M10 14h14c10.493 0 18 8.059 18 18s-7.507 18-18 18H10V14Z"
-    stroke="#006FBE"
-    stroke-width="6"
-    stroke-linejoin="round"
-  />
-  <path
-    d="M44 20l6-5v35"
-    stroke="#073259"
-    stroke-width="6"
-    stroke-linecap="round"
-    stroke-linejoin="round"
-  />
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none" width="64" height="64"><metadata><rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#" xmlns:dc="http://purl.org/dc/elements/1.1/"><rdf:Description><dc:creator>RealFaviconGenerator</dc:creator><dc:source>https://realfavicongenerator.net</dc:source></rdf:Description></rdf:RDF></metadata><rect width="64" height="64" rx="12" fill="#FFFFFF"></rect><path d="M10 14h14c10.493 0 18 8.059 18 18s-7.507 18-18 18H10V14Z" stroke="#006FBE" stroke-width="6" stroke-linejoin="round"></path><path d="M44 20l6-5v35" stroke="#073259" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"></path></svg>
