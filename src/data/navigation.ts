@@ -20,9 +20,9 @@ export interface MegaMenuGroup {
 }
 
 export const BRAND_INFO = {
-  companyName: 'DigiDreamsOne Inc',
+  companyName: 'DigiDreamsOneInc',
   wordmarkTop: 'DIGIDREAMSONE',
-  wordmarkBottom: 'INC.',
+  wordmarkBottom: 'INC',
   monogramTop: 'D',
   monogramBottom: '1',
   founderName: 'Jagadesh Divakaran',

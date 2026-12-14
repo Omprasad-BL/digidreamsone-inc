@@ -40,8 +40,7 @@ export function IndustryList() {
 
       <div className={styles.brandBlock}>
         <p id="industries-heading" className={styles.wordmark}>
-          <span className={styles.wordmarkTop}>{BRAND_INFO.wordmarkTop}</span>
-          <span className={styles.wordmarkBottom}>{BRAND_INFO.wordmarkBottom}</span>
+          <h1 className={styles.wordmarkTop}>{BRAND_INFO.wordmarkTop}- <span className={styles.wordmarkBottom}>{BRAND_INFO.wordmarkBottom}</span></h1>
         </p>
         <div className={styles.divider} aria-hidden="true" />
       </div>

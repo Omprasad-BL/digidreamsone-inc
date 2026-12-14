@@ -33,9 +33,9 @@ export function Hero() {
           {/* Left Stage: Headline + Global Metrics + Curved Team Arch */}
           <div className={styles.leftStage}>
             <div className={styles.topContent}>
-              <h1 id="hero-heading" className={styles.headline}>
+              <span id="hero-heading" className={styles.headline}>
                 Transforming Business Operations Through Technology
-              </h1>
+              </span>
 
               <div className={styles.metricsRow}>
                 {HERO_METRICS.map((metric) => (

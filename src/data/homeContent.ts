@@ -63,13 +63,10 @@ export const INDUSTRY_ITEMS: IndustryItem[] = [
 export const INTRODUCTION_CONTENT = {
   eyebrow: 'INTRODUCTION FOR DIGIDREAMSONE INC',
   title: 'DigiDreamsOne Inc — Empowering the Workforce with Smart Tech Solutions',
-  // paragraphs: [
-  //   'Led by Principal Consultant Jagadesh Divakaran, DigiDreamsOne Inc brings more than 14 years of hands-on Human Capital and Workforce Management expertise across WorkForce Software by SAP, SAP SuccessFactors Employee Central, SAP HCM, and Kronos.',
-  //   'From stakeholder workshops, functional design blueprints, and legacy data conversion to Dell Boomi integrations and post-go-live hypercare, we partner with enterprise HR, Payroll, and IT teams to deliver accurate, scalable workforce transformation.',
-  // ],
+ 
   paragraphs: [
     'At DigiDreamsOne Inc , we deliver intelligent workforce management solutions that streamline operations, boost precision, and empower real-time decision-making. Our comprehensive, scalable platforms—ranging from time and attendance tracking to performance optimization and advanced workforce analytics—are built to support modern enterprises in transforming the way they work.',
-    'Driven by innovation, reliability, and a user-first approach, we partner with organizations to unlock the full potential of their workforce. With Dhans Technologies, you’re not just managing today—you’re confidently navigating the future of work.',
+    'Driven by innovation, reliability, and a user-first approach, we partner with organizations to unlock the full potential of their workforce. With DigiDreamsOne Inc, you’re not just managing today—you’re confidently navigating the future of work.',
   ],
   ctaLabel: 'About Us',
   ctaHref: '#why-choose',

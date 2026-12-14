@@ -187,7 +187,7 @@
   color: var(--color-text-inverse);
 }
 
-.animatedUnderline {
+ .animatedUnderline {
   position: relative;
   display: block;
   width: 4.5rem;
@@ -198,13 +198,12 @@
 .animatedUnderline::after {
   content: '';
   position: absolute;
-  top: 50%;
+  top: 0;
   left: 0;
-  width: 0.65rem;
-  height: 0.65rem;
-  border-radius: var(--radius-full);
+  width: 1.2rem;
+  height: 100%;
+  border-radius:0;
   background-color: var(--color-accent);
-  transform: translateY(-50%);
   animation: footerLineSlide 7s linear infinite;
 }
 
